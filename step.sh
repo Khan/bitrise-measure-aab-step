@@ -6,10 +6,8 @@ BUNDLETOOL_VERSION="1.18.3"
 BUNDLETOOL_JAR="bundletool-all-${BUNDLETOOL_VERSION}.jar"
 
 curl --fail --location --output "${BUNDLETOOL_JAR}" "https://github.com/google/bundletool/releases/download/${BUNDLETOOL_VERSION}/${BUNDLETOOL_JAR}"
-APK_SIZE="$(du -hs "${BITRISE_APK_PATH}")"
 BUNDLE_SIZE="$(du -hs "${BITRISE_AAB_PATH}")"
 echo "${BUNDLE_SIZE}"
-echo "${APK_SIZE}"
 java -jar "${BUNDLETOOL_JAR}" build-apks --bundle="${BITRISE_AAB_PATH}" --output=app.apks
 SIZES_RAW="$(java -jar "${BUNDLETOOL_JAR}" get-size total --apks=app.apks | tr -d '\r' | tail -n 1)"
 SIZES_IN_MB="$(echo "${SIZES_RAW}" | python3 -c 'import sys;print(", ".join(["{:0.2f}mb".format(int(x)/1024.0/1024.0) for x in sys.stdin.read().strip().split(",")]))')"
